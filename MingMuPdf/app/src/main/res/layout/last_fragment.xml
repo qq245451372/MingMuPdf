@@ -9,19 +9,23 @@
     android:orientation="vertical"
     tools:context=".ui.main.LastFragment">
 
-    <TextView
-        android:id="@+id/tip_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="30sp"
-        android:text="你还没有阅读过文档哦"
-        android:visibility="gone"/>
+<!--    <TextView-->
+<!--        android:id="@+id/tip_text"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:textSize="30sp"-->
+<!--        android:text="你还没有阅读过文档哦"-->
+<!--        android:visibility="gone"/>-->
 
+    <android.support.v4.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh_layout2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        material:layout_behavior="@string/appbar_scrolling_view_behavior">
         <android.support.v7.widget.RecyclerView
-            android:id="@+id/listView"
-            android:text="点我"
+            android:id="@+id/last_recyclerView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"/>
-
+    </android.support.v4.widget.SwipeRefreshLayout>
 
 </LinearLayout>

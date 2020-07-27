@@ -1,0 +1,65 @@
+{
+  "variant": {
+    "module": {
+      "rootBuildGradleFolder": "E:\\MingMuPdf\\mupdf-android-viewer",
+      "sdkFolder": "G:\\Sdk",
+      "isNativeCompilerSettingsCacheEnabled": false,
+      "isBuildOnlyTargetAbiEnabled": true,
+      "splitsAbiFilterSet": [],
+      "intermediatesFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\build\\intermediates",
+      "gradleModulePathName": ":jni",
+      "moduleRootFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\jni",
+      "makeFile": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\libmupdf\\platform\\java\\Android.mk",
+      "buildSystem": "NDK_BUILD",
+      "compilerSettingsCacheFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\.cxx",
+      "cxxFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx",
+      "ndkFolder": "G:\\android-ndk-r16b",
+      "ndkVersion": "16.1.4479499",
+      "ndkSupportedAbiList": [
+        "ARMEABI",
+        "ARMEABI_V7A",
+        "ARM64_V8A",
+        "MIPS",
+        "MIPS64",
+        "X86",
+        "X86_64"
+      ],
+      "ndkDefaultAbiList": [
+        "ARMEABI_V7A",
+        "ARM64_V8A",
+        "X86",
+        "X86_64"
+      ],
+      "cmakeToolchainFile": "."
+    },
+    "buildSystemArgumentList": [
+      "-j4"
+    ],
+    "cFlagList": [],
+    "cppFlagsList": [],
+    "variantName": "release",
+    "soFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\build\\intermediates\\ndkBuild\\release\\lib",
+    "objFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\build\\intermediates\\ndkBuild\\release\\obj\\local",
+    "jsonFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx\\ndkBuild\\release",
+    "gradleBuildOutputFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx\\cxx\\release",
+    "isDebuggableEnabled": false,
+    "validAbiList": [
+      "ARMEABI_V7A",
+      "ARM64_V8A",
+      "X86",
+      "X86_64"
+    ],
+    "buildTargetSet": []
+  },
+  "abi": "ARMEABI_V7A",
+  "abiPlatformVersion": 16,
+  "cxxBuildFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx\\ndkBuild\\release\\armeabi-v7a",
+  "jsonFile": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx\\ndkBuild\\release\\armeabi-v7a\\android_gradle_build.json",
+  "gradleBuildOutputFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx\\cxx\\release\\armeabi-v7a",
+  "objFolder": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\build\\intermediates\\ndkBuild\\release\\obj\\local\\armeabi-v7a",
+  "buildCommandFile": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx\\ndkBuild\\release\\armeabi-v7a\\build_command.txt",
+  "buildOutputFile": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx\\ndkBuild\\release\\armeabi-v7a\\build_output.txt",
+  "modelOutputFile": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx\\ndkBuild\\release\\armeabi-v7a\\build_model.json",
+  "jsonGenerationLoggingRecordFile": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx\\ndkBuild\\release\\armeabi-v7a\\json_generation_record.json",
+  "compileCommandsJsonFile": "E:\\MingMuPdf\\mupdf-android-viewer\\jni\\.cxx\\ndkBuild\\release\\armeabi-v7a\\compile_commands.json"
+}

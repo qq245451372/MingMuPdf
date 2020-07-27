@@ -3,8 +3,11 @@ package com.ming.mupdf.jy.ui.main;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.pdf.PdfRenderer;
 import android.net.Uri;
 import android.os.Build;
+import android.os.ParcelFileDescriptor;
 import android.support.annotation.RequiresApi;
 import android.support.v4.content.FileProvider;
 import android.support.v7.widget.PopupMenu;
@@ -21,11 +24,16 @@ import com.ming.mupdf.jy.R;
 import com.ming.mupdf.jy.common.Constant;
 import com.ming.mupdf.jy.common.ListBean;
 import com.ming.mupdf.jy.common.MyEvent;
+import com.ming.mupdf.jy.common.SqliteUtils;
+import com.ming.mupdf.jy.common.Utils;
+import com.ming.mupdf.jy.database.Record;
 import com.picc.cn.pdfui.DocumentActivity;
 
 import org.greenrobot.eventbus.EventBus;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.List;
 
 /*
@@ -40,11 +48,12 @@ public class LastRecycleAdapter extends RecyclerView.Adapter<LastRecycleAdapter.
     private Context context;
     private List<ListBean> list;
     private View inflater;
-
+    private LastFragment lastFragment;
     //构造方法，传入数据
-    public LastRecycleAdapter(Context context, List<ListBean> list){
+    public LastRecycleAdapter(LastFragment lastFragment,Context context, List<ListBean> list){
         this.context = context;
         this.list = list;
+        this.lastFragment = lastFragment;
     }
 
     @Override
@@ -66,8 +75,15 @@ public class LastRecycleAdapter extends RecyclerView.Adapter<LastRecycleAdapter.
         holder.sizeView.setText(data.getSize());
 
         final File file = new File(data.getPath());
-        if (data.getBitmap() != null)
+
+        Bitmap bitmap = Utils.getBitmap(file,LastRecycleAdapter.this.context);
+        if (bitmap != null)
         {
+            holder.iconView.setImageBitmap(bitmap);
+        }
+
+
+        if (data.getBitmap() != null) {
             holder.iconView.setImageBitmap(data.getBitmap());
         }
 
@@ -77,7 +93,10 @@ public class LastRecycleAdapter extends RecyclerView.Adapter<LastRecycleAdapter.
 //                Toast.makeText(MyRecycleAdapter.this.context,"aaa",Toast.LENGTH_SHORT).show();
 
                 if (!file.isFile())
+                {
+                    SqliteUtils.delRecord(LastRecycleAdapter.this.context, data.getPath());
                     return;
+                }
 
                 Intent intent = new Intent(LastRecycleAdapter.this.context, DocumentActivity.class);
                 // API>=21: intent.addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT); /* launch as a new document */
@@ -88,67 +107,6 @@ public class LastRecycleAdapter extends RecyclerView.Adapter<LastRecycleAdapter.
 
             }
 
-        });
-
-        holder.parentView.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View v) {
-                showPopupMenu(v.findViewById(R.id.centerview),file, data);
-                return true;
-            }
-        });
-
-    }
-
-    @SuppressLint("RestrictedApi")
-    private void showPopupMenu(View view, final File file, final ListBean data) {
-        // 这里的view代表popupMenu需要依附的view
-        PopupMenu popupMenu = new PopupMenu(this.context, view);
-        // 获取布局文件
-        popupMenu.getMenuInflater().inflate(R.menu.menu, popupMenu.getMenu());
-        popupMenu.show();
-
-
-        // 通过上面这几行代码，就可以把控件显示出来了
-        popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
-            @Override
-            public boolean onMenuItemClick(MenuItem item) {
-                // 控件每一个item的点击事件
-                switch (item.getItemId())
-                {
-                    case R.id.delmenu:
-                        file.delete();
-//                        MyRecycleAdapter.this.list.remove(position);
-//                        MyRecycleAdapter.this.notifyItemRemoved(position);
-                        EventBus.getDefault().post(new MyEvent(Constant.DEL,data));
-                        break;
-                    case R.id.sendmenu:
-                        Intent share = new Intent(Intent.ACTION_SEND);
-                        Uri uri=null;
-                        // 判断版本大于等于7.0
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                            // "项目包名.fileprovider"即是在清单文件中配置的authorities
-                            uri = FileProvider.getUriForFile(LastRecycleAdapter.this.context.getApplicationContext(), "com.ming.mupdf.jy.fileProvider", file);
-                            // 给目标应用一个临时授权
-                            share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                        } else {
-                            uri = Uri.fromFile(file);
-                        }
-                        share.putExtra(Intent.EXTRA_STREAM,uri);
-                        share.setType("application/pdf");//此处可发送多种文件
-                        share.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                        LastRecycleAdapter.this.context.startActivity(Intent.createChooser(share, "分享文件"));
-                        break;
-                }
-                return true;
-            }
-        });
-        popupMenu.setOnDismissListener(new PopupMenu.OnDismissListener() {
-            @Override
-            public void onDismiss(PopupMenu menu) {
-                // 控件消失时的事件
-            }
         });
 
     }

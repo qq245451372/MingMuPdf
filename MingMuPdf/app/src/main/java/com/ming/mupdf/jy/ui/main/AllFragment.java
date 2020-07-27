@@ -48,7 +48,7 @@ public class AllFragment extends Fragment {
     private static final String ARG_SECTION_NUMBER = "section_number";
     private AllViewModel pageViewModel;
     private RecyclerView recyclerView;
-    private MyRecycleAdapter myRecycleAdapter;
+    private AllRecycleAdapter myRecycleAdapter;
     private ArrayList<ListBean> list;
     private ExecutorService fixedThreadPool;
     private ArrayList<ListBean> listBeans = new ArrayList<ListBean>();
@@ -62,7 +62,7 @@ public class AllFragment extends Fragment {
             "android.permission.READ_EXTERNAL_STORAGE",
             "android.permission.WRITE_EXTERNAL_STORAGE" };
 
-     volatile boolean refreshing = false;
+    volatile boolean refreshing = false;
     private Handler handler=new Handler();
 
     public static AllFragment newInstance(int index) {
@@ -121,6 +121,7 @@ public class AllFragment extends Fragment {
                                      @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
                                      @Override
                                      public void onRefresh() {
+                                         if (refreshing == false)
                                              readFile();
                                      }
                                  }
@@ -183,33 +184,38 @@ public class AllFragment extends Fragment {
 
         fixedThreadPool.shutdown();
 
-        refreshing = true;
+
         new Thread(new Runnable() {
             @Override
             public void run() {
-                while(true){
-                    if(fixedThreadPool.isTerminated()){
-                        System.out.println("所有的子线程都结束了！");
-                        refreshing = false;
+                refreshing = true;
+                synchronized (this)
+                {
+                    while(true){
+                        if(fixedThreadPool.isTerminated()){
+                            System.out.println("所有的子线程都结束了！");
+                            refreshing = false;
 
-                        handler.postDelayed(new Runnable() {
-                            @Override
-                            public void run() {
-                                srl.setRefreshing(false);//当刷新事件结束时，隐藏刷新进度条
-                                MyEvent myEvent = new MyEvent(Constant.TIPS,0);
-                                myEvent.setCount(listBeans.size());
-                                EventBus.getDefault().post(myEvent);
-                            }
-                        },0);
+                            handler.postDelayed(new Runnable() {
+                                @Override
+                                public void run() {
+                                    srl.setRefreshing(false);//当刷新事件结束时，隐藏刷新进度条
+                                    MyEvent myEvent = new MyEvent(Constant.TIPS,0);
+                                    myEvent.setCount(listBeans.size());
+                                    EventBus.getDefault().post(myEvent);
+                                }
+                            },0);
 
-                        break;
-                    }
-                    try {
-                        Thread.sleep(1000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
+                            break;
+                        }
+                        try {
+                            Thread.sleep(1000);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
                     }
                 }
+
             }
         }).start();
 
@@ -225,25 +231,11 @@ public class AllFragment extends Fragment {
         listBean.setPath(file.getAbsolutePath());
         listBeans.add(listBean);
 
-        //初始化PdfRender
-        try {
-            ParcelFileDescriptor mDescriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
-            if (mDescriptor != null) {
-                try {
-                    PdfRenderer mRenderer = new PdfRenderer(mDescriptor);
-                    PdfRenderer.Page currentPage = mRenderer.openPage(0);
-                    Bitmap bitmap = Bitmap.createBitmap(224, 274, Bitmap.Config
-                            .ARGB_8888);
-                    currentPage.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
-                    //关闭当前Page对象
-                    currentPage.close();
-                    listBean.setBitmap(bitmap);
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
+
+        Bitmap bitmap = Utils.getBitmap(file,getActivity());
+        if (bitmap != null)
+        {
+            listBean.setBitmap(bitmap);
         }
 
         getActivity().runOnUiThread(new Runnable() {
@@ -278,7 +270,7 @@ public class AllFragment extends Fragment {
         readFile();
 
         ArrayList<ListBean> lbs = formatSearchList(listBeans);
-        myRecycleAdapter = new MyRecycleAdapter(getContext(),lbs);
+        myRecycleAdapter = new AllRecycleAdapter(getContext(),lbs);
 
 //        myRecycleAdapter = new MyRecycleAdapter(getContext(),listBeans);
         /*
@@ -320,7 +312,7 @@ public class AllFragment extends Fragment {
         {
             listBeans.remove(reponse.getListBean());
             ArrayList<ListBean> lbs = formatSearchList(listBeans);
-            myRecycleAdapter = new MyRecycleAdapter(getContext(),lbs);
+            myRecycleAdapter = new AllRecycleAdapter(getContext(),lbs);
             recyclerView.setAdapter(myRecycleAdapter);
             myRecycleAdapter.notifyDataSetChanged();
         }
@@ -335,7 +327,7 @@ public class AllFragment extends Fragment {
             searchStr = sStr;
 
             ArrayList<ListBean> lbs = formatSearchList(listBeans);
-            myRecycleAdapter = new MyRecycleAdapter(getContext(),lbs);
+            myRecycleAdapter = new AllRecycleAdapter(getContext(),lbs);
             recyclerView.setAdapter(myRecycleAdapter);
             myRecycleAdapter.notifyDataSetChanged();
         }

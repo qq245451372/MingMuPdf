@@ -21,6 +21,8 @@ import com.ming.mupdf.jy.R;
 import com.ming.mupdf.jy.common.Constant;
 import com.ming.mupdf.jy.common.ListBean;
 import com.ming.mupdf.jy.common.MyEvent;
+import com.ming.mupdf.jy.common.SqliteUtils;
+import com.ming.mupdf.jy.database.Record;
 import com.picc.cn.pdfui.DocumentActivity;
 
 import org.greenrobot.eventbus.EventBus;
@@ -36,13 +38,13 @@ import java.util.List;
    onBindViewHolder()
    getItemCount()
 */
-public class MyRecycleAdapter extends RecyclerView.Adapter<MyRecycleAdapter.MyViewHolder>{
+public class AllRecycleAdapter extends RecyclerView.Adapter<AllRecycleAdapter.MyViewHolder>{
     private Context context;
     private List<ListBean> list;
     private View inflater;
 
     //构造方法，传入数据
-    public MyRecycleAdapter(Context context, List<ListBean> list){
+    public AllRecycleAdapter(Context context, List<ListBean> list){
         this.context = context;
         this.list = list;
     }
@@ -79,13 +81,18 @@ public class MyRecycleAdapter extends RecyclerView.Adapter<MyRecycleAdapter.MyVi
                 if (!file.isFile())
                     return;
 
-                Intent intent = new Intent(MyRecycleAdapter.this.context, DocumentActivity.class);
+                Intent intent = new Intent(AllRecycleAdapter.this.context, DocumentActivity.class);
                 // API>=21: intent.addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT); /* launch as a new document */
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET); /* launch as a new document */
                 intent.setAction(Intent.ACTION_VIEW);
                 intent.setData(Uri.fromFile(file));
-                MyRecycleAdapter.this.context.startActivity(intent);
+                AllRecycleAdapter.this.context.startActivity(intent);
 
+                Record record = new Record();
+                record.setPath(data.getPath());
+                System.out.println("--------------"+data.getPath());
+                SqliteUtils.insert(AllRecycleAdapter.this.context,record);
+                EventBus.getDefault().post(new MyEvent(Constant.LAST_REFRESH,data));
             }
 
         });
@@ -117,6 +124,8 @@ public class MyRecycleAdapter extends RecyclerView.Adapter<MyRecycleAdapter.MyVi
                 switch (item.getItemId())
                 {
                     case R.id.delmenu:
+                        System.out.println(file.getAbsoluteFile());
+                        System.out.println("删除啊啊啊啊啊");
                         file.delete();
 //                        MyRecycleAdapter.this.list.remove(position);
 //                        MyRecycleAdapter.this.notifyItemRemoved(position);
@@ -128,7 +137,7 @@ public class MyRecycleAdapter extends RecyclerView.Adapter<MyRecycleAdapter.MyVi
                         // 判断版本大于等于7.0
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                             // "项目包名.fileprovider"即是在清单文件中配置的authorities
-                            uri = FileProvider.getUriForFile(MyRecycleAdapter.this.context.getApplicationContext(), "com.ming.mupdf.jy.fileProvider", file);
+                            uri = FileProvider.getUriForFile(AllRecycleAdapter.this.context.getApplicationContext(), "com.ming.mupdf.jy.fileProvider", file);
                             // 给目标应用一个临时授权
                             share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                         } else {
@@ -138,7 +147,8 @@ public class MyRecycleAdapter extends RecyclerView.Adapter<MyRecycleAdapter.MyVi
                         share.setType("application/pdf");//此处可发送多种文件
                         share.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                         share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                        MyRecycleAdapter.this.context.startActivity(Intent.createChooser(share, "分享文件"));
+                        AllRecycleAdapter.this.context.startActivity(Intent.createChooser(share, "分享文件"));
+
                         break;
                 }
                 return true;

@@ -22,8 +22,9 @@ public class RecordDao extends AbstractDao<Record, Long> {
      * Can be used for QueryBuilder and for referencing column names.
      */
     public static class Properties {
-        public final static Property Id = new Property(0, long.class, "id", true, "_id");
+        public final static Property Id = new Property(0, Long.class, "id", true, "_id");
         public final static Property Path = new Property(1, String.class, "path", false, "PATH");
+        public final static Property Time = new Property(2, long.class, "time", false, "TIME");
     }
 
 
@@ -39,8 +40,9 @@ public class RecordDao extends AbstractDao<Record, Long> {
     public static void createTable(Database db, boolean ifNotExists) {
         String constraint = ifNotExists? "IF NOT EXISTS ": "";
         db.execSQL("CREATE TABLE " + constraint + "\"RECORD\" (" + //
-                "\"_id\" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL ," + // 0: id
-                "\"PATH\" TEXT);"); // 1: path
+                "\"_id\" INTEGER PRIMARY KEY AUTOINCREMENT ," + // 0: id
+                "\"PATH\" TEXT," + // 1: path
+                "\"TIME\" INTEGER NOT NULL );"); // 2: time
     }
 
     /** Drops the underlying database table. */
@@ -52,43 +54,55 @@ public class RecordDao extends AbstractDao<Record, Long> {
     @Override
     protected final void bindValues(DatabaseStatement stmt, Record entity) {
         stmt.clearBindings();
-        stmt.bindLong(1, entity.getId());
+ 
+        Long id = entity.getId();
+        if (id != null) {
+            stmt.bindLong(1, id);
+        }
  
         String path = entity.getPath();
         if (path != null) {
             stmt.bindString(2, path);
         }
+        stmt.bindLong(3, entity.getTime());
     }
 
     @Override
     protected final void bindValues(SQLiteStatement stmt, Record entity) {
         stmt.clearBindings();
-        stmt.bindLong(1, entity.getId());
+ 
+        Long id = entity.getId();
+        if (id != null) {
+            stmt.bindLong(1, id);
+        }
  
         String path = entity.getPath();
         if (path != null) {
             stmt.bindString(2, path);
         }
+        stmt.bindLong(3, entity.getTime());
     }
 
     @Override
     public Long readKey(Cursor cursor, int offset) {
-        return cursor.getLong(offset + 0);
+        return cursor.isNull(offset + 0) ? null : cursor.getLong(offset + 0);
     }    
 
     @Override
     public Record readEntity(Cursor cursor, int offset) {
         Record entity = new Record( //
-            cursor.getLong(offset + 0), // id
-            cursor.isNull(offset + 1) ? null : cursor.getString(offset + 1) // path
+            cursor.isNull(offset + 0) ? null : cursor.getLong(offset + 0), // id
+            cursor.isNull(offset + 1) ? null : cursor.getString(offset + 1), // path
+            cursor.getLong(offset + 2) // time
         );
         return entity;
     }
      
     @Override
     public void readEntity(Cursor cursor, Record entity, int offset) {
-        entity.setId(cursor.getLong(offset + 0));
+        entity.setId(cursor.isNull(offset + 0) ? null : cursor.getLong(offset + 0));
         entity.setPath(cursor.isNull(offset + 1) ? null : cursor.getString(offset + 1));
+        entity.setTime(cursor.getLong(offset + 2));
      }
     
     @Override
@@ -108,7 +122,7 @@ public class RecordDao extends AbstractDao<Record, Long> {
 
     @Override
     public boolean hasKey(Record entity) {
-        throw new UnsupportedOperationException("Unsupported for entities with a non-null key");
+        return entity.getId() != null;
     }
 
     @Override

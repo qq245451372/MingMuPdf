@@ -76,22 +76,10 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onPageSelected(int i) {
                 System.out.println("onPageSelected   "+i);
-//                if (searchmenuItem !=null)
-//                {
-//                    searchmenuItem.setVisible(i == 1);
-//                }
-//                if (searchView !=null)
-//                {
-//                    if(i == 1)
-//                    {
-//                        searchView.setVisibility(View.VISIBLE);
-//                    }
-//                    else
-//                    {
-//                        searchView.setVisibility(View.GONE);
-//                    }
-//
-//                }
+                if (searchmenuItem !=null)
+                {
+                    searchmenuItem.setVisible(i == 1);
+                }
             }
 
             @Override
@@ -200,9 +188,10 @@ public class MainActivity extends AppCompatActivity {
         getMenuInflater().inflate(R.menu.options_menu, menu);
         MenuItem menuItem = menu.findItem(R.id.action_search);
         searchmenuItem = menuItem;
+        searchmenuItem.setVisible(false);
         SearchManager searchManager = (SearchManager) getSystemService(Context.SEARCH_SERVICE);
-
         searchView = (SearchView) menuItem.getActionView();
+
 //        menuItem.setVisible(false);
         //默认就是搜索框展开
         searchView.setIconified(false);

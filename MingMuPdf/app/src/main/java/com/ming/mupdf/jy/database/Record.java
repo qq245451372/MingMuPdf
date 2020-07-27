@@ -6,35 +6,54 @@ import org.greenrobot.greendao.annotation.Generated;
 
 @Entity
 public class Record {
+
     @Id(autoincrement = true)
-    private long id;
+    private Long id;
 
-    private String path;
-
-    @Generated(hash = 1349041539)
-    public Record(long id, String path) {
-        this.id = id;
-        this.path = path;
+    public Long getId() {
+        return id;
     }
 
-    @Generated(hash = 477726293)
-    public Record() {
-    }
-
-    public long getId() {
-        return this.id;
-    }
-
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
     public String getPath() {
-        return this.path;
+        return path;
     }
 
     public void setPath(String path) {
         this.path = path;
     }
 
+    public long getTime() {
+        return time;
+    }
+
+    public void setTime(long time) {
+        this.time = time;
+    }
+
+    private String path;
+    private long time;
+
+    @Generated(hash = 1971421936)
+    public Record(Long id, String path, long time) {
+        this.id = id;
+        this.path = path;
+        this.time = time;
+    }
+
+    @Generated(hash = 477726293)
+    public Record() {
+    }
+
+    @Override
+    public String toString() {
+        return "Record{" +
+                "id=" + id +
+                ", path='" + path + '\'' +
+                ", time=" + time +
+                '}';
+    }
 }

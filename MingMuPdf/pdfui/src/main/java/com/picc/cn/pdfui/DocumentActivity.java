@@ -611,6 +611,7 @@ public class DocumentActivity extends Activity
 		mTopBarSwitcher.setVisibility(View.INVISIBLE);
 		mPageNumberView.setVisibility(View.INVISIBLE);
 
+		mLinkButton.setVisibility(View.GONE);
 		mPageSlider.setVisibility(View.INVISIBLE);
 	}
 
