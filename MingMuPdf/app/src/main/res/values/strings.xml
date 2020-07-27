@@ -1,6 +1,15 @@
 <resources>
-    <string name="app_name">MuPdfSo</string>
+    <string name="app_name">PDF小阅读器</string>
     <string name="library_no_external_storage">[no external storage]</string>
     <string name="library_not_a_directory">[not a directory]</string>
     <string name="library_permission_denied">[permission denied]</string>
+    <string name="title_activity_main2">MainActivity2</string>
+    <string name="tab_text_1">最近文档</string>
+    <string name="tab_text_2">全部文档</string>
+
+    <string name="action_settings">设置</string>
+    <string name="search_hint">搜索单词</string>
+    <string name="notice">"你所查询的单词为： "</string>
+    <string name="action_search">搜索</string>
+
 </resources>

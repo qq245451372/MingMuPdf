@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="70dp">
+    <ImageView
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:id="@+id/pdficon"
+        android:src="@drawable/ic_pdf"
+        android:layout_alignParentLeft="true"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="10dp"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/pdfname"
+        android:text="Android第一行代码"
+        android:textSize="20sp"
+        android:layout_toRightOf="@+id/pdficon"
+        android:layout_marginTop="8dp"
+        android:layout_marginLeft="10dp"
+        android:ellipsize="end"
+        android:singleLine="true"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/pdf_time"
+        android:text="2020-07-05"
+        android:textSize="16sp"
+        android:layout_toRightOf="@+id/pdficon"
+        android:layout_below="@+id/pdfname"
+        android:layout_marginTop="5dp"
+        android:layout_marginLeft="10dp"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/pdf_size"
+        android:text="60M"
+        android:textSize="16sp"
+        android:layout_toRightOf="@+id/pdficon"
+        android:layout_below="@+id/pdfname"
+        android:layout_marginTop="5dp"
+        android:layout_toEndOf="@+id/pdf_time"
+        android:layout_marginLeft="10dp"
+
+        />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#F0F8FF"
+        android:layout_alignParentBottom="true"
+        android:id="@+id/line"/>
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:background="#F0F8FF"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:id="@+id/centerview"/>
+
+</RelativeLayout>
